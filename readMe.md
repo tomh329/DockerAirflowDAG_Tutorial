@@ -1,11 +1,14 @@
-server starten befehl reihenfolge:
-
-# Airflow-Image mit dem PostgreSQL-Provider bauen
+Server starten befehl reihenfolge:
+Airflow-Image mit dem PostgreSQL-Provider bauen
 # docker compose build
 # docker-compose up airflow-init
 # docker-compose up
 # docker ps (zum chekcen ob alles läuft)
 
+Container beenden und wieder starten:
+
+# docker compose down -v
+# docker compose up -d
 
 Mit Containern interagieren:
 
