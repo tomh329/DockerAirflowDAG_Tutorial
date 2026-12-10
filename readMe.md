@@ -1,6 +1,4 @@
 Server starten befehl reihenfolge:
-Airflow-Image mit dem PostgreSQL-Provider bauen
-# docker compose build
 # docker-compose up airflow-init
 # docker-compose up
 # docker ps (zum chekcen ob alles läuft)
