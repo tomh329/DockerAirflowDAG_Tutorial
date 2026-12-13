@@ -23,3 +23,9 @@ Mit Airflow API interagieren:
 
 # curl -sS http://localhost:8080/api/v2/dags \
   -H 'Authorization: Bearer <NEUER_TOKEN>' | jq .
+
+
+  TESTS:
+  wenn CI lint test fehlschlägt muss erst noch
+  # ruff format .
+  im Terminal ausgeführt werden
