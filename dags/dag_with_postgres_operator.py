@@ -3,11 +3,7 @@ from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from datetime import datetime, timedelta
 
 
-default_args = {
-    "owner": "airflow",
-    "retries": 5,
-    "retry_delay": timedelta(minutes=5)
-}
+default_args = {"owner": "airflow", "retries": 5, "retry_delay": timedelta(minutes=5)}
 
 with DAG(
     dag_id="my_dag_with_postgres_operator_v3",
@@ -15,9 +11,8 @@ with DAG(
     description="My first DAG with SQLExecuteQueryOperator",
     start_date=datetime(2026, 10, 29),
     schedule="@daily",
-    catchup=False
+    catchup=False,
 ) as dag:
-
     task1 = SQLExecuteQueryOperator(
         task_id="create_postgres_table",
         conn_id="postgres_localhost",
@@ -27,7 +22,7 @@ with DAG(
                 dag_id VARCHAR,
                 primary key (dt, dag_id)
             )
-        """
+        """,
     )
 
     task2 = SQLExecuteQueryOperator(
@@ -35,7 +30,7 @@ with DAG(
         conn_id="postgres_localhost",
         sql="""
             INSERT INTO dag_runs (dt, dag_id) VALUES ('{{ ds }}', '{{ dag.dag_id }}')
-        """
+        """,
     )
 
     task3 = SQLExecuteQueryOperator(
@@ -43,7 +38,7 @@ with DAG(
         conn_id="postgres_localhost",
         sql="""
             delete from dag_runs where dt = '{{ ds }}' and dag_id = '{{ dag.dag_id }}'
-        """
+        """,
     )
 
     task1 >> task3 >> task2

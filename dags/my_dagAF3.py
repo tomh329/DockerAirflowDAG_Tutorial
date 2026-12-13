@@ -1,6 +1,7 @@
 from airflow.sdk import dag, task
 from datetime import datetime
 
+
 @dag(start_date=datetime(2023, 1, 1), schedule="@daily")
 def my_dagAF3():
 
@@ -36,8 +37,9 @@ def my_dagAF3():
     def inaccurate():
         return "echo 'inaccurate'"
 
-    #accuracies =[training_model_a(), training_model_b(), training_model_c()]
+    # accuracies =[training_model_a(), training_model_b(), training_model_c()]
     accuracies = training_model.expand(accuracy=[1, 2, 3])
     choose_best_model(accuracies) >> [accurate(), inaccurate()]
+
 
 my_dagAF3()

@@ -3,12 +3,7 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 
 
-
-default_args = {
-    "owner": "airflow",
-    "retries": 5,
-    "retry_delay": timedelta(minutes=5)
-}
+default_args = {"owner": "airflow", "retries": 5, "retry_delay": timedelta(minutes=5)}
 
 
 def greet(ti):
@@ -22,29 +17,21 @@ def get_name(ti):
     ti.xcom_push(key="first_name", value="Jerry")
     ti.xcom_push(key="last_name", value="Smith")
 
+
 def get_age(ti):
     ti.xcom_push(key="age", value=26)
+
 
 with DAG(
     default_args=default_args,
     dag_id="my_dag_wit_python_operator_v6",
     description="My first DAG with PythonOperator",
-    start_date=datetime(2024, 7, 29)
+    start_date=datetime(2024, 7, 29),
 ) as dag:
+    task1 = PythonOperator(task_id="greet", python_callable=greet)
 
-    task1 = PythonOperator(
-        task_id="greet",
-        python_callable=greet
-    )
+    task2 = PythonOperator(task_id="get_name", python_callable=get_name)
 
-    task2 = PythonOperator(
-        task_id="get_name",
-        python_callable=get_name
-    )
-
-    task3 = PythonOperator(
-        task_id="get_age",
-        python_callable=get_age
-    )
+    task3 = PythonOperator(task_id="get_age", python_callable=get_age)
 
     [task2, task3] >> task1
