@@ -7,7 +7,7 @@ def lade_dags():
 
 def test_dags_wurden_gefunden():
     dag_bag = lade_dags()
-    assert len(dag_bag.dags) > 0, "Im Ordner dags/ wurde kein DAG gefunden"
+    assert len(dag_bag.dags) == 9, "Im Ordner dags/ wurde kein DAG gefunden"
 
 
 def test_keine_importfehler():
